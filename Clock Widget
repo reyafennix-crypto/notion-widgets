@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clock Widget</title>
+<style>
+  /* ============================================================
+     CUSTOMIZE HERE — change colors, then save & re-upload
+     ============================================================ */
+  :root {
+    --time:     #37352f;  /* the big time digits (light mode) */
+    --accent:   #4f7942;  /* the date line + divider (dashboard green) */
+    --bg:       #ffffff;  /* page background (use #00000000 for transparent) */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --time:   #f0eeeb;
+      --accent: #9fd39a;
+      --bg:     #191919;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    font-family: -apple-system, "Segoe UI", Roboto, "Inter", sans-serif;
+    container-type: inline-size;
+    width: 100%;
+    height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .clock { text-align: center; width: 100%; padding: 3cqw; }
+  .time {
+    font-size: 21cqw; font-weight: 700; color: var(--time);
+    font-variant-numeric: tabular-nums; line-height: 1.05;
+    letter-spacing: 0.01em;
+  }
+  .time .sec { font-size: 9cqw; color: var(--accent); vertical-align: baseline; }
+  .divider {
+    width: 42%; height: 1.5cqw; margin: 3cqw auto;
+    background: var(--accent); opacity: 0.55; border-radius: 99px;
+  }
+  .date {
+    font-size: 6cqw; color: var(--accent);
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  .no-sec .sec { display: none; }
+  .ampm { font-size: 7cqw; font-weight: 600; color: var(--accent); margin-left: 1.5cqw; }
+</style>
+</head>
+<body>
+  <div class="clock" id="clock">
+    <div class="time" id="time"></div>
+    <div class="divider"></div>
+    <div class="date" id="date"></div>
+  </div>
+<script>
+  // OPTIONS — flip these to change behavior, then save & re-upload
+  const SHOW_SECONDS   = true;   // false = HH:MM only
+  const H24            = false;  // true = 24-hour time, false = AM/PM
+  const DAYS   = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  const MONTHS = ["January","February","March","April","May","June",
+                  "July","August","September","October","November","December"];
+  function tick() {
+    const n = new Date();
+    let h = n.getHours(), ampm = "";
+    if (!H24) { ampm = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; }
+    const mm = String(n.getMinutes()).padStart(2, "0");
+    const ss = String(n.getSeconds()).padStart(2, "0");
+    document.getElementById("time").innerHTML =
+      `${h}:${mm}${SHOW_SECONDS ? `<span class="sec">:${ss}</span>` : ""}` +
+      (H24 ? "" : `<span class="ampm">${ampm}</span>`);
+    document.getElementById("date").textContent =
+      `${DAYS[n.getDay()]}, ${MONTHS[n.getMonth()]} ${n.getDate()}`;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
