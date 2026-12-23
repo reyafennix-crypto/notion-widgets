@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendar Widget</title>
+<style>
+  /* ============================================================
+     CUSTOMIZE HERE — change colors, then save & re-upload
+     ============================================================ */
+  :root {
+    --accent:   #4f7942;  /* today's highlight + arrows (dashboard green) */
+    --text:     #37352f;  /* regular day numbers (light mode) */
+    --muted:    #b6b3ac;  /* trailing days from other months */
+    --header:   #37352f;  /* month name + weekday letters */
+    --bg:       #ffffff;  /* page background (use #00000000 for transparent) */
+    --radius:   8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text:   #e6e4e0;
+      --muted:  #5a5852;
+      --header: #f0eeeb;
+      --bg:     #191919;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    font-family: -apple-system, "Segoe UI", Roboto, "Inter", sans-serif;
+    container-type: inline-size;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cal { width: 100%; max-width: 480px; padding: 3cqw 4cqw; }
+  .head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 2.5cqw;
+  }
+  .month { font-size: 7cqw; font-weight: 700; color: var(--header); letter-spacing: 0.02em; }
+  .nav {
+    background: none; border: none; cursor: pointer;
+    color: var(--accent); font-size: 8.5cqw; line-height: 1;
+    padding: 0 2cqw; font-family: inherit;
+  }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.5cqw; }
+  .dow {
+    text-align: center; font-size: 3.2cqw; font-weight: 600;
+    color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .day {
+    text-align: center; font-size: 4.4cqw; color: var(--text);
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    border-radius: var(--radius);
+  }
+  .day.other { color: var(--muted); }
+  .day.today {
+    background: var(--accent); color: #fff; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+  <div class="cal">
+    <div class="head">
+      <button class="nav" id="prev" aria-label="Previous month">&#8249;</button>
+      <div class="month" id="monthLabel"></div>
+      <button class="nav" id="next" aria-label="Next month">&#8250;</button>
+    </div>
+    <div class="grid" id="dows"></div>
+    <div class="grid" id="days"></div>
+  </div>
+<script>
+  const MONTHS = ["January","February","March","April","May","June",
+                  "July","August","September","October","November","December"];
+  const DOWS = ["S","M","T","W","T","F","S"]; // week starts Sunday — edit to move Monday first
+  let view = new Date();
+  function render() {
+    document.getElementById("dows").innerHTML =
+      DOWS.map(d => `<div class="dow">${d}</div>`).join("");
+    const y = view.getFullYear(), m = view.getMonth();
+    document.getElementById("monthLabel").textContent = `${MONTHS[m]} ${y}`;
+    const first = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const daysPrev = new Date(y, m, 0).getDate();
+    const today = new Date();
+    let html = "";
+    for (let i = 0; i < 42; i++) {
+      const dayNum = i - first + 1;
+      let cls = "day", label;
+      if (dayNum < 1) { label = daysPrev + dayNum; cls += " other"; }
+      else if (dayNum > daysInMonth) { label = dayNum - daysInMonth; cls += " other"; }
+      else {
+        label = dayNum;
+        if (dayNum === today.getDate() && m === today.getMonth() && y === today.getFullYear())
+          cls += " today";
+      }
+      html += `<div class="${cls}">${label}</div>`;
+    }
+    document.getElementById("days").innerHTML = html;
+  }
+  document.getElementById("prev").onclick = () => { view.setMonth(view.getMonth() - 1); render(); };
+  document.getElementById("next").onclick = () => { view.setMonth(view.getMonth() + 1); render(); };
+  render();
+</script>
+</body>
+</html>
