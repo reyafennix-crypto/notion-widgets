@@ -9,25 +9,23 @@
      CUSTOMIZE HERE — change colors, then save & re-upload
      ============================================================ */
   :root {
-    --accent:   #4f7942;  /* today's highlight + arrows (dashboard green) */
-    --text:     #37352f;  /* regular day numbers (light mode) */
-    --muted:    #b6b3ac;  /* trailing days from other months */
-    --header:   #37352f;  /* month name + weekday letters */
+    --accent:   #ff2fd6;  /* today's highlight + arrows (MAGENTA) */
+    --text:     #00b8d9;  /* day numbers (CYAN, light mode) */
+    --muted:    #9aa0a6;  /* trailing days from other months */
+    --header:   #ff2fd6;  /* month name + weekday letters (MAGENTA) */
     --bg:       #ffffff;  /* page background (use #00000000 for transparent) */
     --radius:   8px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --text:   #e6e4e0;
+      --text:   #22e0ff;
       --muted:  #5a5852;
-      --header: #f0eeeb;
-      --bg:     #191919;
+      --bg:     #101418;
     }
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     background: var(--bg);
-    font-family: -apple-system, "Segoe UI", Roboto, "Inter", sans-serif;
     container-type: inline-size;
     width: 100%;
     height: 100vh;
@@ -38,27 +36,35 @@
   .cal { width: 100%; max-width: 480px; padding: 3cqw 4cqw; }
   .head {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 2.5cqw;
+    margin-bottom: 3cqw;
   }
-  .month { font-size: 7cqw; font-weight: 700; color: var(--header); letter-spacing: 0.02em; }
+  .month {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8cqw; font-weight: 700; color: var(--header);
+    letter-spacing: 0.05em;
+  }
   .nav {
     background: none; border: none; cursor: pointer;
-    color: var(--accent); font-size: 8.5cqw; line-height: 1;
+    color: var(--accent); font-size: 10cqw; line-height: 1;
     padding: 0 2cqw; font-family: inherit;
   }
   .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.5cqw; }
   .dow {
-    text-align: center; font-size: 3.2cqw; font-weight: 600;
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 4cqw; font-weight: 700;
     color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em;
   }
   .day {
-    text-align: center; font-size: 4.4cqw; color: var(--text);
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 6.2cqw; color: var(--text);
     aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
     border-radius: var(--radius);
   }
   .day.other { color: var(--muted); }
   .day.today {
-    background: var(--accent); color: #fff; font-weight: 700;
+    background: var(--accent); color: #ffffff; font-weight: 700;
   }
 </style>
 </head>
