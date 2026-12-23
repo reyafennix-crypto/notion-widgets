@@ -9,21 +9,20 @@
      CUSTOMIZE HERE — change colors, then save & re-upload
      ============================================================ */
   :root {
-    --time:     #37352f;  /* the big time digits (light mode) */
-    --accent:   #4f7942;  /* the date line + divider (dashboard green) */
+    --time:     #00b8d9;  /* the big time digits (CYAN, light mode) */
+    --accent:   #ff2fd6;  /* seconds + divider + date (MAGENTA) */
     --bg:       #ffffff;  /* page background (use #00000000 for transparent) */
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --time:   #f0eeeb;
-      --accent: #9fd39a;
-      --bg:     #191919;
+      --time:   #22e0ff;
+      --accent: #ff5ee0;
+      --bg:     #101418;
     }
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     background: var(--bg);
-    font-family: -apple-system, "Segoe UI", Roboto, "Inter", sans-serif;
     container-type: inline-size;
     width: 100%;
     height: 100vh;
@@ -31,21 +30,22 @@
   }
   .clock { text-align: center; width: 100%; padding: 3cqw; }
   .time {
-    font-size: 21cqw; font-weight: 700; color: var(--time);
-    font-variant-numeric: tabular-nums; line-height: 1.05;
-    letter-spacing: 0.01em;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 26cqw; color: var(--time);
+    letter-spacing: 0.02em; line-height: 1.0;
   }
-  .time .sec { font-size: 9cqw; color: var(--accent); vertical-align: baseline; }
+  .time .sec { font-size: 11cqw; color: var(--accent); vertical-align: baseline; }
   .divider {
-    width: 42%; height: 1.5cqw; margin: 3cqw auto;
-    background: var(--accent); opacity: 0.55; border-radius: 99px;
+    width: 42%; height: 1.5cqw; margin: 3.5cqw auto;
+    background: var(--accent); opacity: 0.7; border-radius: 99px;
   }
   .date {
-    font-size: 6cqw; color: var(--accent);
-    font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 7cqw; color: var(--accent);
+    font-weight: 700; letter-spacing: 0.1em;
   }
   .no-sec .sec { display: none; }
-  .ampm { font-size: 7cqw; font-weight: 600; color: var(--accent); margin-left: 1.5cqw; }
+  .ampm { font-size: 8cqw; font-weight: 700; color: var(--accent); margin-left: 1.5cqw; }
 </style>
 </head>
 <body>
